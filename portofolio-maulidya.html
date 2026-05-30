@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maulidya Nurhidayah — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0d1b2a;
+    --navy-mid:   #152236;
+    --navy-soft:  #1e3352;
+    --blue:       #2a5298;
+    --blue-mid:   #3a6bc4;
+    --blue-pale:  #dce8f8;
+    --violet:     #4a3580;
+    --violet-mid: #6b4fa8;
+    --violet-pale:#ede8f8;
+    --white:      #ffffff;
+    --off-white:  #f7f8fc;
+    --mist:       #eef1f8;
+    --text-dark:  #0d1b2a;
+    --text-mid:   #3a4a60;
+    --text-soft:  #7a8faa;
+    --accent:     #c0a96a;
+    --accent-pale:#f5eed8;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; color: var(--white);
+    text-decoration: none; letter-spacing: 0.08em; font-weight: 500;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.55);
+    font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 76px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(74,53,128,0.25) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(42,82,152,0.2) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 3rem 6rem 5rem; position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(192,169,106,0.35); border-radius: 2rem;
+    padding: 0.4rem 1.1rem; margin-bottom: 2.2rem; width: fit-content;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    line-height: 1.05; color: var(--white); font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .hero-name em { color: var(--violet-mid); font-style: italic; }
+  .hero-subtitle {
+    font-size: 0.95rem; color: rgba(255,255,255,0.45); font-weight: 300;
+    margin-bottom: 3rem; max-width: 380px; line-height: 1.8;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: 3rem;
+    background: var(--violet-mid); color: white;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--violet); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: 3rem;
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.04em; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: white; transform: translateY(-2px); }
+
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .avatar-wrap {
+    position: relative; width: 320px; height: 320px;
+  }
+  .avatar-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid rgba(107,79,168,0.4);
+    animation: spin-slow 20s linear infinite;
+  }
+  .avatar-ring::after {
+    content: ''; position: absolute; top: -5px; left: 50%;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--violet-mid); transform: translateX(-50%);
+  }
+  .avatar-ring-2 {
+    position: absolute; inset: 20px; border-radius: 50%;
+    border: 1px dashed rgba(192,169,106,0.25);
+    animation: spin-slow 30s linear infinite reverse;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .avatar-circle {
+    position: absolute; inset: 40px; border-radius: 50%;
+    background: linear-gradient(145deg, var(--navy-soft) 0%, var(--violet) 60%, var(--navy-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .avatar-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 400; font-style: italic;
+    color: rgba(255,255,255,0.9); line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .avatar-badge {
+    position: absolute; bottom: 20px; right: 0;
+    background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2rem; padding: 0.5rem 1.1rem;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.06em; font-weight: 500;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    color: rgba(255,255,255,0.3); font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-scroll::before {
+    content: ''; width: 40px; height: 1px; background: rgba(255,255,255,0.2);
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 5rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    color: var(--text-dark); line-height: 1.15; margin-bottom: 0.85rem;
+    font-weight: 500;
+  }
+  .section-lead {
+    font-size: 0.92rem; color: var(--text-soft); max-width: 500px;
+    font-weight: 300; margin-bottom: 3rem; line-height: 1.85;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .stat-card {
+    padding: 1.5rem; border: 1px solid var(--mist);
+    border-radius: 1rem; background: var(--off-white);
+    border-left: 3px solid var(--violet-mid);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; color: var(--navy); line-height: 1; font-weight: 600;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-soft); margin-top: 0.3rem; }
+  .info-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 0.8rem 0; border-bottom: 1px solid var(--mist);
+  }
+  .info-key { font-size: 0.78rem; color: var(--text-soft); min-width: 115px; padding-top: 2px; letter-spacing: 0.02em; }
+  .info-val { font-size: 0.88rem; color: var(--text-dark); font-weight: 400; }
+
+  /* SKILLS */
+  .skills { background: var(--navy); }
+  .skills .section-label { color: var(--accent); }
+  .skills .section-title { color: var(--white); }
+  .skills .section-lead { color: rgba(255,255,255,0.4); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-cat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.25rem; padding: 2rem;
+    border-top: 2px solid var(--violet-mid);
+    transition: border-top-color 0.2s;
+  }
+  .skill-cat:hover { border-top-color: var(--accent); }
+  .skill-cat-icon {
+    width: 40px; height: 40px; border-radius: 0.65rem;
+    background: rgba(107,79,168,0.25); border: 1px solid rgba(107,79,168,0.4);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
+  }
+  .skill-cat-icon svg { width: 18px; height: 18px; stroke: var(--violet-mid); fill: none; stroke-width: 1.75; stroke-linecap: round; }
+  .skill-cat h3 { font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 500; margin-bottom: 1rem; letter-spacing: 0.04em; }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .skill-list li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    padding-left: 1rem; position: relative;
+  }
+  .skill-list li::before {
+    content: ''; position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 3px; height: 3px; border-radius: 50%;
+    background: var(--violet-mid);
+  }
+
+  /* PROJECTS */
+  .projects { background: var(--mist); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .project-card {
+    background: var(--white); border-radius: 1.5rem;
+    overflow: hidden; border: 1px solid rgba(13,27,42,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .project-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(13,27,42,0.12); }
+  .project-thumb {
+    height: 190px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .thumb-petcare { background: linear-gradient(135deg, #1e3352 0%, #4a3580 100%); }
+  .thumb-placeholder { background: linear-gradient(135deg, #1a2740 0%, #2a3f6a 100%); }
+  .project-body { padding: 1.75rem; }
+  .project-badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.85rem; border-radius: 2rem;
+    background: var(--violet-pale); color: var(--violet);
+    margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; color: var(--text-dark); margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--text-soft); line-height: 1.75; margin-bottom: 1.25rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag {
+    font-size: 0.72rem; padding: 0.2rem 0.7rem; border-radius: 2rem;
+    background: var(--blue-pale); color: var(--blue);
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--white); }
+  .exp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--mist);
+  }
+  .timeline-item { position: relative; padding-bottom: 2.5rem; padding-left: 2rem; }
+  .timeline-dot {
+    position: absolute; left: -1.95rem; top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--violet-mid); border: 2px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(107,79,168,0.2);
+  }
+  .timeline-period { font-size: 0.72rem; color: var(--accent); font-weight: 500; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .timeline-role { font-size: 0.95rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.2rem; }
+  .timeline-org { font-size: 0.82rem; color: var(--blue-mid); margin-bottom: 0.75rem; }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .timeline-bullets li {
+    font-size: 0.84rem; color: var(--text-soft);
+    padding-left: 1rem; position: relative; line-height: 1.6;
+  }
+  .timeline-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--violet-mid); font-size: 0.75rem;
+  }
+
+  /* CERTIFICATIONS */
+  .certs { background: var(--navy-mid); }
+  .certs .section-label { color: var(--accent); }
+  .certs .section-title { color: var(--white); }
+  .certs .section-lead { color: rgba(255,255,255,0.4); }
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .cert-card {
+    background: rgba(255,255,255,0.04); border-radius: 1rem; padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .cert-card:hover { background: rgba(255,255,255,0.07); }
+  .cert-icon {
+    width: 38px; height: 38px; min-width: 38px; border-radius: 0.6rem;
+    background: rgba(107,79,168,0.3); border: 1px solid rgba(107,79,168,0.4);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cert-icon svg { width: 16px; height: 16px; stroke: var(--violet-mid); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .cert-name { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.85); margin-bottom: 0.2rem; }
+  .cert-org { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .cert-year { font-size: 0.72rem; color: var(--accent); font-weight: 500; margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+  /* CONTACT */
+  .contact { background: var(--navy); text-align: center; }
+  .contact .section-label { color: var(--accent); }
+  .contact .section-title { color: white; }
+  .contact .section-lead { color: rgba(255,255,255,0.4); margin: 0 auto 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.75rem; border-radius: 3rem;
+    border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.65);
+    text-decoration: none; font-size: 0.84rem; letter-spacing: 0.02em;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: var(--violet-mid); border-color: var(--violet-mid); color: white; }
+  .contact-link svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+  footer {
+    text-align: center; padding: 2rem;
+    background: var(--navy); color: rgba(255,255,255,0.2);
+    font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in:nth-child(2) { transition-delay: 0.1s; }
+  .fade-in:nth-child(3) { transition-delay: 0.2s; }
+  .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text { padding: 4rem 1.5rem 2rem; }
+    .hero-visual { height: 280px; padding-bottom: 2rem; }
+    .avatar-wrap { width: 220px; height: 220px; }
+    .avatar-initials { font-size: 3.5rem; }
+    .hero-scroll { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .skills-grid, .projects-grid, .certs-grid, .exp-wrap { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Maulidya <span>N.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Mahasiswa Sistem Informasi</span>
+    <h1 class="hero-name">Maulidya<br><em>Nurhidayah</em></h1>
+    <p class="hero-subtitle">Mahasiswa aktif S1 Sistem Informasi dengan semangat analitis tinggi — siap berkontribusi dan bertumbuh bersama.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">Lihat Proyek →</a>
+      <a href="#contact" class="btn-outline">Hubungi Saya</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-ring-2"></div>
+      <div class="avatar-circle">
+        <span class="avatar-initials">MN</span>
+      </div>
+      <div class="avatar-badge">IPK 3.56</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll untuk lanjut</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label">Tentang Saya</p>
+      <h2 class="section-title">Profil Singkat</h2>
+      <p style="color:var(--text-soft); font-size:0.92rem; line-height:1.9; margin-bottom:1rem;">
+        Mahasiswa aktif S1 Sistem Informasi semester 4 di Universitas Islam Negeri Raden Intan Lampung dengan IPK 3.56. Memiliki kemampuan analitis yang baik, semangat belajar tinggi, dan pengalaman organisasi yang relevan.
+      </p>
+      <p style="color:var(--text-soft); font-size:0.92rem; line-height:1.9;">
+        Berpengalaman dalam pengembangan proyek digital di bidang pet care, serta aktif dalam kepanitiaan dan keorganisasian kampus. Siap berkontribusi secara maksimal dan bertumbuh bersama.
+      </p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3.56</div>
+          <div class="stat-label">IPK saat ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Peserta seminar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30%</div>
+          <div class="stat-label">Peningkatan partisipasi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Bahasa dikuasai</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label" style="margin-top:0.5rem;">Data Pribadi</p>
+      <div class="info-row"><span class="info-key">Nama</span><span class="info-val">Maulidya Nurhidayah</span></div>
+      <div class="info-row"><span class="info-key">Tempat Lahir</span><span class="info-val">Pagar Bukit, 17 April 2006</span></div>
+      <div class="info-row"><span class="info-key">Universitas</span><span class="info-val">UIN Raden Intan Lampung</span></div>
+      <div class="info-row"><span class="info-key">Program Studi</span><span class="info-val">S1 Sistem Informasi (Semester 4)</span></div>
+      <div class="info-row"><span class="info-key">Lokasi</span><span class="info-val">Bandar Lampung, Lampung</span></div>
+      <div class="info-row"><span class="info-key">Email</span><span class="info-val" style="word-break:break-all; font-size:0.82rem;">maulidyanurhidayah30@gmail.com</span></div>
+      <div class="info-row"><span class="info-key">Telepon</span><span class="info-val">0853-7731-3263</span></div>
+      <div class="info-row"><span class="info-key">Status</span><span class="info-val">Belum Menikah</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <p class="section-label">Kemampuan</p>
+  <h2 class="section-title" style="color:white;">Keahlian Saya</h2>
+  <p class="section-lead">Kombinasi hard skill teknis dan soft skill interpersonal untuk hasil terbaik.</p>
+  <div class="skills-grid">
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      </div>
+      <h3>Produktivitas & Desain</h3>
+      <ul class="skill-list">
+        <li>Microsoft Word</li>
+        <li>Microsoft Excel</li>
+        <li>Microsoft PowerPoint</li>
+        <li>Canva</li>
+        <li>Adobe (Dasar)</li>
+      </ul>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Analisis & Data</h3>
+      <ul class="skill-list">
+        <li>Analisis Data Dasar</li>
+        <li>Pengolahan Informasi</li>
+        <li>Pemecahan Masalah</li>
+        <li>Berpikir Kritis</li>
+      </ul>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Interpersonal</h3>
+      <ul class="skill-list">
+        <li>Komunikasi & Presentasi</li>
+        <li>Kerja Tim & Kolaborasi</li>
+        <li>Manajemen Waktu</li>
+        <li>Kepemimpinan</li>
+        <li>Kaderisasi Organisasi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <p class="section-label">Portofolio</p>
+  <h2 class="section-title">Proyek Saya</h2>
+  <p class="section-lead">Proyek yang pernah saya kerjakan sebagai bagian dari pembelajaran dan pengembangan diri.</p>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-thumb thumb-petcare">🐾</div>
+      <div class="project-body">
+        <span class="project-badge">Web App</span>
+        <h3 class="project-title">Pet Care Platform</h3>
+        <p class="project-desc">Aplikasi berbasis web untuk manajemen layanan perawatan hewan peliharaan. Fitur mencakup booking layanan grooming, jadwal vaksinasi, profil hewan peliharaan, serta sistem notifikasi untuk pemilik dan penyedia layanan.</p>
+        <div class="project-tags">
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Web Development</span>
+          <span class="tag">Sistem Informasi</span>
+          <span class="tag">Database</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-thumb thumb-placeholder">📊</div>
+      <div class="project-body">
+        <span class="project-badge">Dalam Pengerjaan</span>
+        <h3 class="project-title">Proyek Berikutnya</h3>
+        <p class="project-desc">Saya terus aktif mengerjakan proyek-proyek baru sebagai bagian dari perjalanan belajar di bidang Sistem Informasi. Pantau terus untuk update proyek terbaru.</p>
+        <div class="project-tags">
+          <span class="tag">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-wrap">
+    <div>
+      <p class="section-label">Organisasi</p>
+      <h2 class="section-title">Pengalaman</h2>
+      <p class="section-lead">Aktif dalam berbagai kegiatan organisasi dan kepanitiaan kampus.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2024 – 2026</div>
+        <div class="timeline-role">Anggota Divisi Kaderisasi</div>
+        <div class="timeline-org">Himpunan Mahasiswa Sistem Informasi, UIN Raden Intan Lampung</div>
+        <ul class="timeline-bullets">
+          <li>Mengelola program kerja divisi dengan tim 7 orang</li>
+          <li>Menyelenggarakan seminar akademik diikuti 200+ peserta</li>
+          <li>Meningkatkan partisipasi anggota sebesar 30% dari tahun sebelumnya</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2025</div>
+        <div class="timeline-role">Koordinator Kepanitiaan</div>
+        <div class="timeline-org">Kegiatan Kampus, UIN Raden Intan Lampung</div>
+        <ul class="timeline-bullets">
+          <li>Mengkoordinasi teknis pelaksanaan acara selama 2 hari</li>
+          <li>Berhasil menghimpun sponsor senilai Rp 3 juta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certs">
+  <p class="section-label">Pencapaian</p>
+  <h2 class="section-title">Sertifikasi & Pendidikan</h2>
+  <p class="section-lead">Rekam jejak pendidikan dan pelatihan yang saya tempuh.</p>
+  <div class="certs-grid">
+    <div class="cert-card fade-in">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Leadership Basic Training</div>
+        <div class="cert-org">Pelajar Islam Indonesia</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+    <div class="cert-card fade-in">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Ujian Tahfidz 5 Juz — Predikat Baik</div>
+        <div class="cert-org">YPP Tuma'ninah Yasin</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+    <div class="cert-card fade-in">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">S1 Sistem Informasi</div>
+        <div class="cert-org">UIN Raden Intan Lampung — IPK 3.56</div>
+        <div class="cert-year">2024 – Sekarang (Semester 4)</div>
+      </div>
+    </div>
+    <div class="cert-card fade-in">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">SMK — Tata Boga</div>
+        <div class="cert-org">SMK Tuma'ninah Yasin Metro — Nilai 87.78</div>
+        <div class="cert-year">2017 – 2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label">Kontak</p>
+  <h2 class="section-title">Mari Terhubung</h2>
+  <p class="section-lead">Terbuka untuk kolaborasi, diskusi proyek, atau sekadar berkenalan.</p>
+  <div class="contact-links">
+    <a href="mailto:maulidyanurhidayah30@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email
+    </a>
+    <a href="tel:085377313263" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      0853-7731-3263
+    </a>
+    <a href="#" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>© 2026 Maulidya Nurhidayah — Portofolio Pribadi</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
